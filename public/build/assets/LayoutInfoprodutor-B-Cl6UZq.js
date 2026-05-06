@@ -1,0 +1,1 @@
+import{_ as t}from"./AppLayout-CByjxk_w.js";import{C as r,z as a,B as e,W as s}from"./Button-_cv5lPql.js";const p={__name:"LayoutInfoprodutor",setup(_){return(o,n)=>(r(),a(t,null,{default:e(()=>[s(o.$slots,"default")]),_:3}))}};export{p as _};

@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Pro Checkout",
+  "short_name": "Pro Checkout",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#18181b",
+  "theme_color": "#8c52ff",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/images/logo/collapsed-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/logo/collapsed-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/logo/collapsed-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/logo/collapsed-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
