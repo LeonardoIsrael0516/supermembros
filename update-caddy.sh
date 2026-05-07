@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${GETFY_REPO_URL:-https://github.com/getfy-opensource/getfy.git}"
+REPO_URL="${GETFY_REPO_URL:-https://github.com/rauldacruz/supermembros.git}"
 BRANCH="${GETFY_BRANCH:-main}"
 INSTALL_DIR="${GETFY_DIR:-/opt/getfy}"
 
@@ -62,7 +62,7 @@ fi
 
 cd "$INSTALL_DIR"
 
-$SUDO env GETFY_COMPOSE_FILES="docker-compose.caddy.yml" sh docker/up.sh
+$SUDO env GETFY_APP_URL="${GETFY_APP_URL:-https://app.supermembros.com.br}" GETFY_CADDY_HOST="${GETFY_CADDY_HOST:-app.supermembros.com.br}" GETFY_CADDY_EMAIL="${GETFY_CADDY_EMAIL:-seckodb@gmail.com}" GETFY_COMPOSE_FILES="docker-compose.caddy.yml" sh docker/up.sh
 
 echo ""
 echo "Atualização concluída e stack (Caddy) reiniciado."

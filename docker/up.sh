@@ -9,7 +9,7 @@ mkdir -p .docker
 ENV_FILE=".docker/stack.env"
 if [ ! -f "$ENV_FILE" ]; then
   HTTP_PORT="${GETFY_HTTP_PORT:-80}"
-  APP_URL="${GETFY_APP_URL:-http://localhost}"
+  APP_URL="${GETFY_APP_URL:-https://app.supermembros.com.br}"
 
   U="getfy_$(tr -dc 'a-z0-9' < /dev/urandom | head -c 8)"
   P="$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32)"
@@ -40,7 +40,8 @@ GETFY_REDIS_MAXMEMORY_POLICY=${GETFY_REDIS_MAXMEMORY_POLICY:-allkeys-lru}
 GETFY_QUEUE_WORKER_MEMORY=${GETFY_QUEUE_WORKER_MEMORY:-128}
 GETFY_QUEUE_WORKER_MAX_TIME=${GETFY_QUEUE_WORKER_MAX_TIME:-3600}
 GETFY_QUEUE_WORKER_MAX_JOBS=${GETFY_QUEUE_WORKER_MAX_JOBS:-1000}
-GETFY_CADDY_HOST=${GETFY_CADDY_HOST:-:80}
+GETFY_CADDY_HOST=${GETFY_CADDY_HOST:-app.supermembros.com.br}
+GETFY_CADDY_EMAIL=${GETFY_CADDY_EMAIL:-seckodb@gmail.com}
 EOF
 else
   if grep -Eq '^\s*GETFY_DB_USERNAME\s*=\s*$' "$ENV_FILE" || grep -Eq '^\s*GETFY_DB_PASSWORD\s*=\s*$' "$ENV_FILE" \
@@ -66,6 +67,16 @@ else
       }
     ' "$ENV_FILE" > "$TMP"
     mv "$TMP" "$ENV_FILE"
+  fi
+
+  if ! grep -Eq '^\s*GETFY_APP_URL\s*=' "$ENV_FILE"; then
+    echo "GETFY_APP_URL=https://app.supermembros.com.br" >> "$ENV_FILE"
+  fi
+  if ! grep -Eq '^\s*GETFY_CADDY_HOST\s*=' "$ENV_FILE"; then
+    echo "GETFY_CADDY_HOST=app.supermembros.com.br" >> "$ENV_FILE"
+  fi
+  if ! grep -Eq '^\s*GETFY_CADDY_EMAIL\s*=' "$ENV_FILE"; then
+    echo "GETFY_CADDY_EMAIL=seckodb@gmail.com" >> "$ENV_FILE"
   fi
 fi
 

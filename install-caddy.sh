@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${GETFY_REPO_URL:-https://github.com/getfy-opensource/getfy.git}"
+REPO_URL="${GETFY_REPO_URL:-https://github.com/rauldacruz/supermembros.git}"
 BRANCH="${GETFY_BRANCH:-main}"
 INSTALL_DIR="${GETFY_DIR:-/opt/getfy}"
 HTTP_PORT="${GETFY_HTTP_PORT:-80}"
@@ -132,7 +132,7 @@ if ss -ltn 2>/dev/null | awk '{print $4}' | grep -qE "(^|:)$HTTPS_PORT$"; then
   echo "Aviso: porta $HTTPS_PORT parece estar em uso. Se o compose falhar, mude GETFY_HTTPS_PORT." >&2
 fi
 
-$SUDO env GETFY_COMPOSE_FILES="docker-compose.caddy.yml" sh docker/up.sh
+$SUDO env GETFY_APP_URL="${GETFY_APP_URL:-https://app.supermembros.com.br}" GETFY_CADDY_HOST="${GETFY_CADDY_HOST:-app.supermembros.com.br}" GETFY_CADDY_EMAIL="${GETFY_CADDY_EMAIL:-seckodb@gmail.com}" GETFY_COMPOSE_FILES="docker-compose.caddy.yml" sh docker/up.sh
 
 IP="$(curl -fsSL https://api.ipify.org 2>/dev/null || true)"
 if [ -z "$IP" ]; then
@@ -144,6 +144,6 @@ fi
 
 echo ""
 echo "Getfy iniciado via Docker (com Caddy)."
-echo "Abra: http://$IP:$HTTP_PORT/docker-setup"
+echo "Abra: https://app.supermembros.com.br/docker-setup (ou temporariamente http://$IP:$HTTP_PORT/docker-setup)"
 echo ""
 echo "Se você adicionou seu usuário ao grupo docker, reabra o SSH para aplicar."

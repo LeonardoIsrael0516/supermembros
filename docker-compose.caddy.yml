@@ -8,6 +8,9 @@ services:
     ports:
       - "${GETFY_HTTP_PORT:-80}:80"
       - "${GETFY_HTTPS_PORT:-443}:443"
+    environment:
+      GETFY_CADDY_HOST: ${GETFY_CADDY_HOST:-app.supermembros.com.br}
+      GETFY_CADDY_EMAIL: ${GETFY_CADDY_EMAIL:-seckodb@gmail.com}
     volumes:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -31,7 +34,7 @@ services:
     environment:
       APP_ENV: ${GETFY_APP_ENV:-local}
       APP_DEBUG: ${GETFY_APP_DEBUG:-true}
-      GETFY_APP_URL: ${GETFY_APP_URL:-http://localhost}
+      GETFY_APP_URL: ${GETFY_APP_URL:-https://app.supermembros.com.br}
       APP_INSTALLED: ${GETFY_APP_INSTALLED:-true}
       APP_AUTO_MIGRATE: ${GETFY_APP_AUTO_MIGRATE:-false}
       DB_CONNECTION: ${GETFY_DB_CONNECTION:-mysql}
@@ -105,7 +108,7 @@ services:
     environment:
       APP_ENV: ${GETFY_APP_ENV:-local}
       APP_DEBUG: ${GETFY_APP_DEBUG:-true}
-      GETFY_APP_URL: ${GETFY_APP_URL:-http://localhost}
+      GETFY_APP_URL: ${GETFY_APP_URL:-https://app.supermembros.com.br}
       APP_INSTALLED: ${GETFY_APP_INSTALLED:-true}
       APP_AUTO_MIGRATE: ${GETFY_APP_AUTO_MIGRATE:-false}
       DB_CONNECTION: ${GETFY_DB_CONNECTION:-mysql}
