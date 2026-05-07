@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watchEffect } from 'vue';
 import { useForm, Link, usePage } from '@inertiajs/vue3';
 import { Eye, EyeOff, KeyRound } from 'lucide-vue-next';
 import Button from '@/components/ui/Button.vue';
@@ -14,6 +14,15 @@ const page = usePage();
 const branding = computed(() => page.props.public_branding ?? {});
 const appName = computed(() => branding.value.app_name || 'Pro Checkout');
 const logo = computed(() => branding.value.app_logo || '/images/logo/logo-white.png');
+
+watchEffect(() => {
+    const primary = branding.value.theme_primary || '#8c52ff';
+    const gradFrom = branding.value.theme_gradient_from || '#ff5757';
+    const gradTo = branding.value.theme_gradient_to || '#8c52ff';
+    document.documentElement.style.setProperty('--color-primary', primary);
+    document.documentElement.style.setProperty('--color-gradient-from', gradFrom);
+    document.documentElement.style.setProperty('--color-gradient-to', gradTo);
+});
 
 const showPassword = ref(false);
 const showPasswordConfirmation = ref(false);
@@ -34,7 +43,7 @@ function submit() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-zinc-50 dark:bg-zinc-950 px-4 py-10 flex items-center justify-center">
+    <div class="dark min-h-screen bg-zinc-50 dark:bg-zinc-950 px-4 py-10 flex items-center justify-center">
         <div class="grid w-full max-w-4xl gap-8 lg:grid-cols-2">
             <!-- Esquerda: formulário -->
             <div class="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
